@@ -1,9 +1,20 @@
 # About this Document
 This document describes Amazon Payment Services extension for Magento and includes
 information on how to use it with your APS Backoffice.
+
 ## Intended audience
 This document was created for users to integrate the Amazon Payment Services extension for
 Magento with their Magento application.
+
+# Supported Magento Features
+* Authorization, purchase, capture, void, and refund
+* Credit and Debit Card
+* Installments
+* ValU
+* Apple Pay
+* KNET
+* NAPS
+
 # Unsupported Magento Features
 Below mentioned functions are not supported in this release. They are planned for the upcoming
 releases. Please feel free to get in touch with integration-ps@amazon.com for further enquiries.
@@ -28,94 +39,54 @@ Have any questions? Just get in touch -- email the team at integration-ps@amazon
 
 # Configurations Fields
 ## Amazon Payment Services Merchant Configurations
-* You can obtain the value of these fields from the APS account.
-* Merchant Identifier
-* Access Code
-* Request SHA Phrase
-* Response SHA Phrase
+You can obtain the value of these fields from the APS account.
+> * Merchant Identifier
+> * Access Code
+> * Request SHA Phrase
+> * Response SHA Phrase
 ## Amazon Payment Services Global Configurations
-* Sandbox Mode
-You can change the behaviour of the extension to decide whether it will work in Sandbox mode
-(Used on stage server for testing and dummy payment capture) or in Live mode (Used on Live
-server for real payment capture)
-* Command
-> * AUTHORIZATION: If the command is set as “AUTHORIZATION” then the order amount will not be deducted
-> from the user card/bank at the time of placing the order. Merchants need to manually
-> capture it from the APS Back Office or from the Order detail page in the Magento admin
-> panel.
-> * PURCHASE: If the command is set as “PURCHASE” then the order amount will be deducted from the
-> user card/bank at the time of placing the order.
-* SHA Type: This is the algorithm that extension and APS will use to verify the request and response. Keep it
-the same APS account.
-* Gateway Currency: In the case of a multi-currency, Magento set a default currency for the store and allow the
-customer to choose any supported currency. In this scenario this field decides while interacting
-with APS which currency will be used. If it is set as “Front” then interaction will happen in
-customer chosen currency and if it is set as “Base” then Magento store default currency will be
-used. If a merchant is not using multicurrency, it means base currency and front currency are the
-same.
-* Debug Mode: If Debug mode is enabled all transaction logs will be saved.
-Logs can be checked here [Your site root folder]var/log/debug.log
-* Host to Host URL: This is used as a Webhook URL. Host to Host URL needs to be set in the APS account for
-feedback and transaction notifications.
-* Credit Card Types: Please don’t change anything in that, we need it to put some validations on cart no length.
+
+|Configuration Type| Configuration Description|
+|------------------|--------------------------|
+|Sandbox Mode|You can change the behavior of the extension to decide whether it will work in Sandbox mode (Used on stage server for testing and dummy payment capture) or in Live mode (Used on Live server for real payment capture)|
+|Command|AUTHORIZATION: If the command is set as “AUTHORIZATION” then the order amount will not be deducted from the user card/bank at the time of placing the order. Merchants need to manually capture it from the APS Back Office or from the Order detail page in the Magento admin panel.PURCHASE: If the command is set as “PURCHASE” then the order amount will be deducted from the user card/bank at the time of placing the order.|
+|SHA Type|This is the algorithm that extension and APS will use to verify the request and response. Keep it the same APS account.|
+|Gateway Currency|In the case of a multi-currency, Magento set a default currency for the store and allow the customer to choose any supported currency. In this scenario this field decides while interacting with APS which currency will be used. If it is set as “Front” then interaction will happen in customer chosen currency and if it is set as “Base” then Magento store default currency will beused. If a merchant is not using multicurrency, it means base currency and front currency are the same.|
+|Debug Mode| If Debug mode is enabled all transaction logs will be saved. Logs can be checked here [Your site root folder]var/log/debug.log
+|Host to Host URL|This is used as a Webhook URL. Host to Host URL needs to be set in the APS account for feedback and transaction notifications.|
+|Credit Card Types| Please don’t change anything in that, we need it to put some validations on cart no length.|
 
 ## Credit / Debit Card
-* Enabled
-> * Yes : To enable this payment option
-> * No : To disable this payment option
-* Integration Type: There are three types of integration available and merchants can select any type as per requirements.
-> * Redirection: Users will be redirected to APS website to enter the payment details on APS hosted page.
-> * Standard Checkout: Users will stay on the merchant checkout page but an APS checkout form will open in Iframe to enter the payment details. The form is hosted by APS.
-> * Hosted Checkout: Users will stay on the Magento checkout page, card form will be hosted by the Magento.
-Communication will happen host to host between Magento and APS.
-* Title: Set the title for this payment option
-* Sort Order: On the checkout page orders of all payment options that come under this extension can be
-managed from here.
-* Show Mada Branding: Enable via checking the box if you wish to display the mada logo on the checkout page with all
-mada branding guidelines.
-* Show Meeza Branding: Enable via checking the box if you wish to display the meeza logo on the checkout page with all
-meeza branding guidelines.
-* Mada Bins: Mada Bins can be managed from here. In future if new bins get introduced then it can be
-supported by adding here. All latest bins are supported here by setting a default value of this
-field.
-Note : Please do not change any of the below BINs configuration unless it is instructed by APS
-Integration team. For further inquiries: integration-ps@amazon.com
-* Meeza Bins: Meeza Bins can be managed from here. In future if new bins get introduced then it can be
-supported by adding here. All latest bins are supported here by setting a default value of this
-field.
+|Configuration Type|Configuration Description|
+|------------------|-------------------------|
+|Enabled|Yes : To enable this payment option. No : To disable this payment option|
+|Integration Type|There are three types of integration available and merchants can select any type as per requirements. Redirection: Users will be redirected to APS website to enter the payment details on APS hosted page. Standard Checkout: Users will stay on the merchant checkout page but an APS checkout form will open in Iframe to enter the payment details. The form is hosted by APS. Hosted Checkout: Users will stay on the Magento checkout page, card form will be hosted by the Magento. Communication will happen host to host between Magento and APS.|
+|Title|Set the title for this payment option.|
+|Sort Order|On the checkout page orders of all payment options that come under this extension can be managed from here.|
+|Show Mada Branding|Enable via checking the box if you wish to display the mada logo on the checkout page with all mada branding guidelines.|
+|Show Meeza Branding|Enable via checking the box if you wish to display the meeza logo on the checkout page with all meeza branding guidelines.|
+|Mada Bins|Mada Bins can be managed from here. In future if new bins get introduced then it can be supported by adding here. All latest bins are supported here by setting a default value of this field. Note : Please do not change any of the below BINs configuration unless it is instructed by APS Integration team. For further inquiries: integration-ps@amazon.com|
+|Meeza Bins|Meeza Bins can be managed from here. In future if new bins get introduced then it can be supported by adding here. All latest bins are supported here by setting a default value of this field.|
+
 Note : Please do not change any of the below BINs configuration unless it is instructed by APS
 Integration team. For further inquiries: integration-ps@amazon.com
 
 ## Apple Pay
-* Enabled
-> * Yes : To enable this payment option
-> * No : To disable this payment option
-* Certificate Key Pem File: Upload the payment processing certificates that you received from Apple while setting up Apple
-pay. Upload certificate key file here. This field becomes mandatory when Apple Pay option is
-enabled.
-* Certificate Pem File: Upload the payment processing certificates that you received from Apple while setting up Apple
-pay. Upload certificate file here. This field becomes mandatory when Apple Pay option is
-enabled.
-* Title: Set a title for this payment option.
-* Access Code: You can obtain the value of the field from the APS account. This parameter will only be shown if
-the Payment method is enabled with field on 4.a
-* Request SHA Phrase: You can obtain the value of the field from the APS account. This parameter will only be shown if
-the Payment method is enabled with field on 4.a
-* Response SHA Phrase: You can obtain the value of the field from the APS account. This parameter will only be shown if
-the Payment method is enabled with field on 4.a
-* Sort Order: On the checkout page orders of all payment options that come under this extension can be
-managed from here.
-* SHA Type: This is the algorithm that extension and APS will use to verify the request and response. Keep it
-the same APS account.
-* Certificate (Production) Key: The key used for generating the certificate in your Apple Pay account. This parameter will only be
-shown if the Payment method is enabled with field on 4.a
-* Domain Name registered on Apple Pay account: Domain name on which Magento system is running. This parameter will only be shown if the
-Payment method is enabled with field on 4.a
-* Display Name on Apple Pay: It will display on Apple pay Popup while making payment. This parameter will only be shown if
-the Payment method is enabled with field on 4.am. Apple Pay Button Types
-The type of Apple pay button can be chosen here.
-* Apple Pay Supported Networks
-The list of Cards Brands can be chosen to be available in Apple Pay.
+|Configuration Type|Configuration Description|
+|------------------|-------------------------|
+|Enabled|Yes : To enable this payment option. No : To disable this payment option|
+|Certificate Key Pem File|Upload the payment processing certificates that you received from Apple while setting up Apple pay. Upload certificate key file here. This field becomes mandatory when Apple Pay option is enabled.|
+|Certificate Pem File| Upload the payment processing certificates that you received from Apple while setting up Apple pay. Upload certificate file here. This field becomes mandatory when Apple Pay option is enabled.
+|Title|Set a title for this payment option.|
+|Access Code|You can obtain the value of the field from the APS account. This parameter will only be shown if the Payment method is enabled with field on 4.a|
+|Request SHA Phrase| You can obtain the value of the field from the APS account. This parameter will only be shown if the Payment method is enabled with field on 4.a
+|Response SHA Phrase|You can obtain the value of the field from the APS account. This parameter will only be shown if the Payment method is enabled with field on 4.a
+|Sort Order| On the checkout page orders of all payment options that come under this extension can be managed from here.|
+|SHA Type|This is the algorithm that extension and APS will use to verify the request and response. Keep it the same APS account.|
+|Certificate (Production) Key| The key used for generating the certificate in your Apple Pay account. This parameter will only be shown if the Payment method is enabled with field on 4.a|
+|Domain Name registered on Apple Pay account| Domain name on which Magento system is running. This parameter will only be shown if the Payment method is enabled with field on 4.a|
+|Display Name on Apple Pay |It will display on Apple pay Popup while making payment. This parameter will only be shown if the Payment method is enabled with field on 4.am. Apple Pay Button Types. The type of Apple pay button can be chosen here.|
+|Apple Pay Supported Networks|The list of Cards Brands can be chosen to be available in Apple Pay.|
 
 ## KNET
 * Enabled
@@ -150,29 +121,16 @@ Visa Checkout popup will open to complete the checkout.
 managed from here.
 
 ## Installments
-* Enabled
-* > Yes : To enable this payment option
-* > No : To disable this payment option
-* Integration Type
-There are three types of integration available and Merchant can select any type as per his
-requirements.
-> * Redirection: Users will be redirected to APS website to enter the payment details on APS hosted page.
-> * Standard Checkout: Users will stay on the merchant checkout page but an APS checkout form will open in
-Iframe to enter the payment details. The form is hosted by APS.
-> * Hosted Checkout: Users will stay on the Magento checkout page, card form will be hosted by the Magento.
-Communication will happen host to host between Magento and APS.
-* Title: Set a title for this payment option.
-* Installment Order Purchase minimum limit (SAR): Default Value: 1100. The minimum order total amount (including Tax) required in SAR to place the order with installment. It should be the same as the installment plan threshold set in APS back office.
-* Installment Order Purchase minimum limit (AED). Default Value: 1100. The minimum order total amount (including Tax) required in AED to place the order with installment. It should be the same as the installment plan threshold set in APS back office. Installment Order Purchase minimum limit (EGP). Default Value: 1100. The minimum order total amount (including Tax) required in EGP to place the order with
-installment. It should be the same as the installment plan threshold set in APS back office.
-Minimum order limit is only on these three currencies but there may be installment plans available
-in other currencies also. Have any questions? Just get in touch -- email the team at integrationps@amazon.com
-* Show Issuer Code: Enable via checking the box if you wish to display the Bank/Issuer Name on the checkout page
-while showing the installment plans.
-* Show Bank Logo: Enable via checking the box if you wish to display the Bank/Issuer logo on the checkout page
-while showing the installment plans.
-* Sort Order: On the checkout page orders of all payment options that come under this extension can be
-managed from here.
+|Configuration Type|Configuration Description|
+|------------------|-------------------------|
+|Enabled| Yes : To enable this payment option No : To disable this payment option|
+|Integration Type|There are three types of integration available and Merchant can select any type as per his requirements. Redirection: Users will be redirected to APS website to enter the payment details on APS hosted page. Standard Checkout: Users will stay on the merchant checkout page but an APS checkout form will open in Iframe to enter the payment details. The form is hosted by APS. Hosted Checkout: Users will stay on the Magento checkout page, card form will be hosted by the Magento. Communication will happen host to host between Magento and APS.|
+|Title|Set a title for this payment option.|
+|Installment Order Purchase minimum limit (SAR)| Default Value: 1100. The minimum order total amount (including Tax) required in SAR to place the order with installment. It should be the same as the installment plan threshold set in APS back office. Installment Order Purchase minimum limit (AED). Default Value: 1100. The minimum order total amount (including Tax) required in AED to place the order with installment. It should be the same as the installment plan threshold set in APS back office. Installment Order Purchase minimum limit (EGP). Default Value: 1100. The minimum order total amount (including Tax) required in EGP to place the order with installment. It should be the same as the installment plan threshold set in APS back office. Minimum order limit is only on these three currencies but there may be installment plans available in other currencies also.|
+|Show Issuer Code|Enable via checking the box if you wish to display the Bank/Issuer Name on the checkout page while showing the installment plans.|
+|Show Bank Logo| Enable via checking the box if you wish to display the Bank/Issuer logo on the checkout page while showing the installment plans.|
+|Sort Order|On the checkout page orders of all payment options that come under this extension can be managed from here.|
+
 Note: In case of saved cards, the first 6 digits of the saved (masked) card will be used to fetch the
 installment plan. Merchants should enable the masking strategy in APS Backoffice accordingly
 for hosted installments payment options to work with saved cards.
