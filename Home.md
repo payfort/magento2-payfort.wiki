@@ -29,7 +29,6 @@ execute below command in your magento installation directory
 Below mentioned functions are not supported in this release. They are planned for the upcoming
 releases. Please feel free to get in touch with integration-ps@amazon.com for further enquiries.
 * Multishipping
-* Subscription products/payments
 * Magento PWA
 # Installation
 1. Connect via SFTP and navigate to [your site root folder]
