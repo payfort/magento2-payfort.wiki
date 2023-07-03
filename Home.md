@@ -6,6 +6,8 @@ information on how to use it with your APS Backoffice.
 This document was created for users to integrate the Amazon Payment Services extension for
 Magento with their Magento application.
 
+##Change Log
+Refer [Change Log](https://github.com/payfort/magento2-payfort/wiki/Change-Log) for more details for all versions of this plugin.
 
 ## Getting Started
 We know that payment processing is critical to your business. With this plugin we aim to increase your payment processing capabilities. Do you have a business-critical questions? View our quick reference [documentation](https://paymentservices.amazon.com/docs/EN/index.html) for key insights covering payment acceptance, integration, and reporting.
