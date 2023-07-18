@@ -24,7 +24,7 @@ execute below command in your magento installation directory
 * Apple Pay
 * KNET
 * NAPS
-*Tabby
+* Tabby
 
 # Unsupported Magento Features
 Below mentioned functions are not supported in this release. They are planned for the upcoming
@@ -161,7 +161,7 @@ managed from here.
   * Yes : To enable this payment option
   * No : To disable this payment option
 
-##Tokenization
+## Tokenization
 * Enabled: This option is to enable customers to have an option to save their card information on APS
 system securely. Save My Card button will be shown in Debit/Credit Card and Installments
 payment options. Customers can also access their saved card information on My Account page of
