@@ -24,6 +24,7 @@ execute below command in your magento installation directory
 * Apple Pay
 * KNET
 * NAPS
+*Tabby
 
 # Unsupported Magento Features
 Below mentioned functions are not supported in this release. They are planned for the upcoming
@@ -154,6 +155,12 @@ Have any questions? Just get in touch -- email the team at integration-ps@amazon
 * VALU Order Purchase minimum limit in EGP: The minimum order total amount (including Tax) required to place the order with Valu.
 * Sort Order: On the checkout page orders of all payment options that come under this extension can be
 managed from here.
+
+## Tabby
+* Enabled
+  * Yes : To enable this payment option
+  * No : To disable this payment option
+
 ##Tokenization
 * Enabled: This option is to enable customers to have an option to save their card information on APS
 system securely. Save My Card button will be shown in Debit/Credit Card and Installments
